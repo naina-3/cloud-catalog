@@ -6,6 +6,9 @@ const PORT = process.env.PORT || 8080;
 
 // Serve the HTML website from the public folder
 app.use(express.static('public'));
+app.get('/', (req, res) => {
+    res.redirect('/index.html');
+});
 
 // 1. Cloud Services API
 app.get('/api/services', (req, res) => {
